@@ -123,11 +123,15 @@ class Program {
     static bool TryParseNumber(string? input, out double value) {
         input = input?.Replace(',', '.');
 
-        return double.TryParse(
+        if (!double.TryParse(
             input,
             NumberStyles.Float,
             CultureInfo.InvariantCulture,
-            out value
-        );
+            out value))
+        {
+            return false;
+        }
+
+        return double.IsFinite(value);
     }
 }
