@@ -78,16 +78,30 @@ class Program {
                     }
 
                 case "4":
-                    Console.WriteLine("Функция ещё не реализована");
-                    break;
+                    {
+                        Console.Write("Введите первое число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
 
-                case "0":
-                    Console.WriteLine("Выход из программы");
-                    return;
+                        Console.Write("Введите второе число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
 
-                default:
-                    Console.WriteLine("Неверный пункт меню");
-                    break;
+                        if (b == 0)
+                        {
+                            Console.WriteLine("Ошибка: деление на ноль невозможно");
+                            break;
+                        }
+
+                        Console.WriteLine($"Результат: {Division(a, b)}");
+                        break;
+                    }
             }
 
 
