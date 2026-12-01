@@ -84,4 +84,7 @@ class Program {
     static double Subtraction(double a, double b) {
         return a - b;
     }
+    static double Multiplication(double a, double b) {
+        return a * b;
+    }
 }
