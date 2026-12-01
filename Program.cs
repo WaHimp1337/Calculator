@@ -12,31 +12,50 @@ class Program {
             Console.WriteLine("0. Выход");
             Console.Write("Выберите действие: ");
 
-            string choice = Console.ReadLine();
+            string? choice = Console.ReadLine();
+
 
             switch (choice)
             {
                 case "1":
-                    Console.Write("Введите первое число: ");
-                    if (!double.TryParse(Console.ReadLine(), out double a))
                     {
-                        Console.WriteLine("Ошибка: введите число");
+                        Console.Write("Введите первое число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
+
+                        Console.Write("Введите второе число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
+
+                        Console.WriteLine($"Результат: {Addition(a, b)}");
                         break;
                     }
-
-                    Console.Write("Введите второе число: ");
-                    if (!double.TryParse(Console.ReadLine(), out double b))
-                    {
-                        Console.WriteLine("Ошибка: введите число");
-                        break;
-                    }
-
-                    Console.WriteLine($"Результат: {Addition(a, b)}");
-                    break;
 
                 case "2":
-                    Console.WriteLine("Функция ещё не реализована");
-                    break;
+                    {
+                        Console.Write("Введите первое число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
+
+                        Console.Write("Введите второе число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
+
+                        Console.WriteLine($"Результат: {Subtraction(a, b)}");
+                        break;
+                    }
 
                 case "3":
                     Console.WriteLine("Функция ещё не реализована");
@@ -55,10 +74,14 @@ class Program {
                     break;
             }
 
+
             Console.WriteLine();
         }
     }
     static double Addition(double a, double b) {
         return a + b;
+    }
+    static double Subtraction(double a, double b) {
+        return a - b;
     }
 }
