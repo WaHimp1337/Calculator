@@ -17,6 +17,9 @@ class Program {
 
             switch (choice)
             {
+                case "0":
+                    return;
+
                 case "1":
                     {
                         Console.Write("Введите первое число: ");
@@ -102,6 +105,9 @@ class Program {
                         Console.WriteLine($"Результат: {Division(a, b)}");
                         break;
                     }
+                default:
+                    Console.WriteLine("Ошибка: такого пункта меню нет");
+                    break;
             }
 
 
