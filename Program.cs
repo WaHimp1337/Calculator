@@ -58,8 +58,24 @@ class Program {
                     }
 
                 case "3":
-                    Console.WriteLine("Функция ещё не реализована");
-                    break;
+                    {
+                        Console.Write("Введите первое число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
+
+                        Console.Write("Введите второе число: ");
+                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        {
+                            Console.WriteLine("Ошибка: введите число");
+                            break;
+                        }
+
+                        Console.WriteLine($"Результат: {Multiplication(a, b)}");
+                        break;
+                    }
 
                 case "4":
                     Console.WriteLine("Функция ещё не реализована");
