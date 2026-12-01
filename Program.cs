@@ -1,5 +1,5 @@
 ﻿using System;
-
+using System.Globalization;
 class Program {
     static void Main(string[] args) {
         while (true)
@@ -20,14 +20,14 @@ class Program {
                 case "1":
                     {
                         Console.Write("Введите первое число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        if (!TryParseNumber(Console.ReadLine(), out double a))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
                         }
 
                         Console.Write("Введите второе число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        if (!TryParseNumber(Console.ReadLine(), out double b))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
@@ -40,14 +40,14 @@ class Program {
                 case "2":
                     {
                         Console.Write("Введите первое число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        if (!TryParseNumber(Console.ReadLine(), out double a))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
                         }
 
                         Console.Write("Введите второе число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        if (!TryParseNumber(Console.ReadLine(), out double b))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
@@ -60,14 +60,14 @@ class Program {
                 case "3":
                     {
                         Console.Write("Введите первое число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        if (!TryParseNumber(Console.ReadLine(), out double a))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
                         }
 
                         Console.Write("Введите второе число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        if (!TryParseNumber(Console.ReadLine(), out double b))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
@@ -80,14 +80,14 @@ class Program {
                 case "4":
                     {
                         Console.Write("Введите первое число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double a))
+                        if (!TryParseNumber(Console.ReadLine(), out double a))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
                         }
 
                         Console.Write("Введите второе число: ");
-                        if (!double.TryParse(Console.ReadLine(), out double b))
+                        if (!TryParseNumber(Console.ReadLine(), out double b))
                         {
                             Console.WriteLine("Ошибка: введите число");
                             break;
@@ -119,5 +119,19 @@ class Program {
     }
     static double Division(double a, double b) {
         return a / b;
+    }
+    static bool TryParseNumber(string? input, out double value) {
+        input = input?.Replace(',', '.');
+
+        if (!double.TryParse(
+            input,
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture,
+            out value))
+        {
+            return false;
+        }
+
+        return double.IsFinite(value);
     }
 }
