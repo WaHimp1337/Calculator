@@ -103,4 +103,7 @@ class Program {
     static double Multiplication(double a, double b) {
         return a * b;
     }
+    static double Division(double a, double b) {
+        return a / b;
+    }
 }
